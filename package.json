@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.174.0"
+  },
+  "name": "hush",
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}

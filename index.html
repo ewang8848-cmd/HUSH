@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+<meta charset="utf-8">
+<link rel="icon" href="data:,"><title>噤声 · HUSH — 无尽的走廊</title>
+<meta name="description" content="第一人称 3D 恐怖逃生游戏。在旧宅收集三枚印章，再走下十一段似曾相识的楼梯。支持电脑和手机。含血腥画面、突发惊吓与闪烁灯光。">
+<meta property="og:title" content="噤声 · HUSH — 无尽的走廊">
+<meta property="og:description" content="逃出旧宅后，门外的走廊似乎永远没有尽头。">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050708">
+<style>STYLES</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 1 1 18 0v3M3 14q0-2 2-2h2v9H5q-2 0-2-2zM21 14q0-2-2-2h-2v9h2q2 0 2-2z"/></symbol>
+<symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6"/></symbol>
+<symbol id="volumeIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M12 5v15"/></symbol>
+<symbol id="enter" viewBox="0 0 24 24"><path d="M21 5v10H4l5-5m-5 5 5 5"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-7z"/></symbol>
+<symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M9 4 2 7v14l7-3 6 2 7-3V3l-7 3-6-2v14m6 2V6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6M8 12h13"/></symbol>
+</defs></svg>
+<main id="game"></main>
+<div id="shade" hidden></div>
+<canvas id="impact" hidden></canvas>
+<section id="menu">
+<img id="sceneArt" alt="" draggable="false"><div class="gradient"></div>
+<canvas id="dust" width="1800" height="1000"></canvas>
+<div id="home">
+<div class="wordmark">
+<canvas id="logo" aria-label="噤声" role="img"></canvas>
+<div class="sub"><i></i><span>HUSH</span><b>无尽的走廊</b><i></i></div>
+</div>
+<nav id="nav">
+<button class="choice chosen" data-action="new">开始游戏</button>
+<button class="choice" data-action="chapters">章节选择</button>
+<button class="choice" data-action="guide">操作指南</button>
+<button class="choice" data-action="settings">游戏设置</button>
+</nav>
+</div>
+<footer id="footer">
+<div class="keyboard"><kbd><svg><use href="#up"/></svg></kbd><kbd><svg style="transform:rotate(180deg)"><use href="#up"/></svg></kbd><span>选择</span><kbd class="wide"><svg><use href="#enter"/></svg></kbd><span>确认</span></div>
+<div class="advisory">含血腥画面、突发惊吓与闪烁灯光</div>
+<div class="tools"><svg><use href="#headphones"/></svg><span>建议佩戴耳机</span><i></i><button data-action="mute" title="切换声音" aria-label="切换声音"><svg><use id="speaker" href="#volumeIcon"/></svg></button><button data-action="full" title="全屏" aria-label="全屏"><svg><use href="#fullscreen"/></svg></button></div>
+</footer>
+</section>
+<div id="darken"></div>
+<div id="chapterTitle" hidden><small>第 二 关</small><span>无尽的走廊</span><i></i></div>
+<section id="hud" hidden>
+<div id="objective"><div><i class="seal"></i><span id="task">寻找印章</span><b id="count">0 / 3</b></div><small id="note"></small></div>
+<div id="hudTools"><button data-action="map" aria-label="地图"><svg><use href="#map"/></svg><kbd>M</kbd></button><button data-action="pause" aria-label="暂停"><svg><use href="#pause"/></svg></button></div>
+<i id="reticle"></i>
+<div id="reload" hidden><span></span><div><i></i></div></div>
+<div id="notice"></div><button id="prompt" data-action="use"></button>
+<div id="vitals"><div id="energy"><div></div></div><div id="belt"><div><kbd>1</kbd>手电</div><div><kbd>2</kbd>手枪 <span id="ammo">1 / 0</span></div></div><div id="power"><svg><use href="#bolt"/></svg><span>强光</span><kbd>空格</kbd></div></div>
+<div id="touch"><div id="joy"><div></div></div><button data-action="torch" id="torch" aria-label="开关手电">手电</button><button data-action="swap" id="swap">切枪</button><button data-action="run" id="run">跑</button><button data-action="flash" id="burst"><svg><use href="#bolt"/></svg></button><button data-action="turn" id="turn">回头</button></div>
+</section>
+<section id="dialog" hidden><article id="panel"></article></section>
+<div id="grain"></div><div id="blink"></div>
+<script>GAMECODE</script>
+</body></html>
