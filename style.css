@@ -213,3 +213,5 @@ body.mobile #vitals{gap:1.5em}
  #chapterTitle{font-size:min(6.6vw,4.7vh)}
  #home{top:30.5%}
 }
+#panel .download{display:inline-block;margin:.65em auto .25em;color:#fff2da;font-family:var(--sans);text-decoration:none;letter-spacing:.08em;padding:.45em 1.6em;border:1px solid #bc9e7c99;background:#541815bd;touch-action:manipulation}
+#panel .download:hover,#panel .download:focus-visible{border-color:#e2c095;background:#70211ce6}

@@ -385,3 +385,8 @@ function loop(now){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)music.track?.pause();else if(music.track)music.start()})
 if(TEST)window.qa={music,audio,get game(){return game},get state(){return state},get view(){return view},trigger}
 requestAnimationFrame(loop)
+
+// A shareable download link opens the file prompt without starting a game.
+if(location.protocol!=='file:'&&new URLSearchParams(location.search).get('download')==='1'){
+ panel('guide','离线游玩','<div class="brief"><div class="folio">旧宅　·　无尽的走廊</div><p>两个章节、音乐和音效都在一个文件中。<br>下载后，用电脑上的 Chrome 或 Edge 打开。</p><p><a class="download" href="./index.html" download="HUSH.html">下载 HUSH.html　↓</a></p><p class="hint">约 10 MB　·　无需安装或解压</p></div>'+back.replace('返回','在线游玩'))
+}
